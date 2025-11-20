@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a2e;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.gameContainer {
+    background-image: url(Game_Background.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    transition: filter 0.3s ease;
+}
+
+.gameContainer.shake {
+    animation: shake 0.5s;
+}
+
+/* Start Screen Styles */
+.startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.startScreen.hidden {
+    display: none;
+}
+
+.gameTitle {
+    font-size: 72px;
+    color: #ff6b6b;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 30px;
+    animation: pulse 2s infinite;
+}
+
+.instructions {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 20px;
+    animation: blink 1.5s infinite;
+}
+
+.controls {
+    font-size: 18px;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.highScoreDisplay {
+    font-size: 24px;
+    color: #ffd93d;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* Character Styles */
+.dino {
+    background-image: url(girl-removebg-preview.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 100px;
+    height: 150px;
+    position: absolute;
+    bottom: 50px;  /* Moved down by 50px */
+    left: 52px;
+    z-index: 10;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.obstacle {
+    background-image: url(dragon-removebg-preview.png);
+    background-size: cover;
+    width: 190px;
+    height: 123px;
+    position: absolute;
+    bottom: 50px;  /* Moved down by 50px */
+    left: 100vw;
+    z-index: 9;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Animation Classes */
+.animateDino {
+    animation: dino 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.obstacleAni {
+    animation: obstacleAni 5s linear infinite;
+}
+
+/* Game Over Screen */
+.gameOver {
+    visibility: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 50px 80px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 50;
+    border: 4px solid #ff6b6b;
+}
+
+.gameOver h2 {
+    font-size: 60px;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.finalScore {
+    font-size: 32px;
+    color: #ffd93d;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.restartText {
+    font-size: 22px;
+    color: #fff;
+    animation: blink 1s infinite;
+}
+
+/* Pause Screen */
+.pauseScreen {
+    visibility: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px 70px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 50;
+    border: 3px solid #6bcf7f;
+}
+
+.pauseScreen h2 {
+    font-size: 50px;
+    color: #6bcf7f;
+    margin-bottom: 15px;
+}
+
+.pauseScreen p {
+    font-size: 20px;
+    color: #fff;
+}
+
+/* Score Display */
+#scoreCont {
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 3px solid #ffd93d;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffd93d;
+    z-index: 20;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#highScore {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 3px solid #ff6b6b;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff6b6b;
+    z-index: 20;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Particle Effects */
+#particleContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffd93d;
+    border-radius: 50%;
+    animation: particleFade 0.8s ease-out forwards;
+}
+
+/* Keyframe Animations */
+@keyframes dino {
+    0% { bottom: 50px; }    /* Updated start position */
+    50% { bottom: 330px; }  /* Jump height kept same (280px jump) */
+    100% { bottom: 50px; }
+}
+
+@keyframes obstacleAni {
+    0% { left: 100vw; }
+    100% { left: -200px; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.3; }
+}
+
+@keyframes particleFade {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.3);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gameTitle { font-size: 48px; }
+    .instructions { font-size: 20px; }
+    .controls { font-size: 14px; }
+    #scoreCont, #highScore { font-size: 18px; padding: 10px 15px; }
+}
